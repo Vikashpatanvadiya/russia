@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f7f8fa"><title>Russia Travel Purchase Checklist</title>
+<style>
+:root{color-scheme:light;--ink:#182230;--muted:#697586;--line:#e7eaf0;--paper:#fff;--bg:#f6f7f9;--accent:#315fce;--accent-soft:#edf2ff;--green:#16845b}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}.wrap{width:min(900px,calc(100% - 32px));margin:54px auto 80px}.topline{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:12px;font-weight:650;letter-spacing:.11em;text-transform:uppercase}.dot{width:7px;height:7px;border-radius:50%;background:var(--green)}h1{font-size:clamp(30px,5vw,46px);line-height:1.12;letter-spacing:-.045em;margin:15px 0 9px}.intro{color:var(--muted);margin:0 0 28px}.summary{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:20px 22px;margin-bottom:20px;box-shadow:0 5px 18px #1b2a3a08}.summary-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:13px}.summary-head strong{font-size:14px}.counts{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}.track{height:8px;background:#edf0f4;border-radius:99px;overflow:hidden}.fill{height:100%;width:0;background:var(--accent);border-radius:99px;transition:width .2s ease}.tools{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:22px 2px 14px}.hint{font-size:13px;color:var(--muted)}button{font:inherit;cursor:pointer}.reset{border:1px solid var(--line);background:white;color:#536071;border-radius:9px;padding:8px 12px;font-size:12px;font-weight:650}.reset:hover{border-color:#c6ceda;color:var(--ink)}.category{background:var(--paper);border:1px solid var(--line);border-radius:15px;margin:12px 0;overflow:hidden}.cat-head{display:flex;align-items:center;justify-content:space-between;padding:17px 20px;border-bottom:1px solid var(--line);gap:12px}.cat-title{font-size:16px;font-weight:700;letter-spacing:-.015em}.cat-count{font-size:12px;color:var(--muted);white-space:nowrap}.items{padding:5px 20px 9px}.item{display:flex;align-items:flex-start;gap:12px;padding:10px 0;cursor:pointer;color:#344054}.item+.item{border-top:1px solid #f0f2f5}.item input{appearance:none;flex:0 0 18px;width:18px;height:18px;margin:2px 0 0;border:1.5px solid #c5ccd6;border-radius:5px;background:#fff;cursor:pointer;position:relative}.item input:checked{background:var(--accent);border-color:var(--accent)}.item input:checked:after{content:"";position:absolute;left:5px;top:1px;width:5px;height:9px;border:solid white;border-width:0 2px 2px 0;transform:rotate(45deg)}.item span{flex:1;transition:color .15s}.item.done span{color:#9aa3af;text-decoration:line-through}.item:focus-within{outline:2px solid #dce5ff;outline-offset:4px;border-radius:4px}.footer{color:#87909d;text-align:center;font-size:12px;margin-top:25px}.footer a{color:inherit}.empty{display:none;text-align:center;padding:30px;color:var(--muted)}@media(max-width:560px){.wrap{margin:32px auto 55px}.summary{padding:17px}.cat-head{padding:15px 16px}.items{padding:4px 16px 8px}.tools{align-items:flex-start}.hint{max-width:65%}}
+</style></head><body><main class="wrap"><div class="topline"><span class="dot"></span> Travel preparation</div><h1>Russia Travel Purchase Checklist</h1><p class="intro">Keep track of everything you need to prepare before your trip.</p>
+<section class="summary" aria-live="polite"><div class="summary-head"><strong>Your progress</strong><span class="counts" id="totalCount">0 of 0 completed</span></div><div class="track"><div class="fill" id="progress"></div></div></section>
+<div class="tools"><span class="hint">Tick an item when it’s ready. Your progress saves automatically on this device.</span><button class="reset" id="reset">Reset checklist</button></div><div id="list"></div><div class="footer">Progress is saved in this browser only · Not synced across devices</div></main>
+<script>
+const categories = [{"name": "1. Clothes", "items": ["Shirt & Tshirt ( 7 + )", "Jeans & Warm Trousers ( 7 + )", "Thermal tops & bottoms (3-4)", "Heavy winter jacket ( -30 degree )", "Waterproof Shoes (1)", "Slippers & Casual Shoes", "Sweaters & fleece ( 2 )", "Nightwear, warm (2-3 sets)"]}, {"name": "2. Electronics", "items": ["Phone, charger", "Power bank ( 10,000 mAh + )", "Universal travel adapter (Russia uses Type C/F, 220V)", "Extension cord or multi-plug (optional)", "Earphones or headphones", "Laptop or tablet ( optional )", "Translation app with the Russian language", "International roaming plan"]}, {"name": "3. Health & Medicines", "items": ["Personal prescription medicines, with a doctor's prescription", "Pain relievers and fever tablets", "Cold, cough, and flu medicines", "Stomach medicines", "Allergy tablets", "ORS", "Face masks and hand sanitizer", "Motion sickness tablets ( Optional )"]}, {"name": "4. Toiletries & Personal Care", "items": ["Toothbrush, toothpaste, and mouthwash", "Soap or body wash and shampoo", "Roll-On or Deodorant", "Kasko and hair products", "Heavy moisturizer or body lotion", "Lip balm", "Sunscreen and sunglasses", "Razor and shaving kit", "Wet wipes and tissues", "Nail clipper", "Towel (quick-dry)"]}, {"name": "5. Food & Snacks", "items": ["Instant noodles or ready-to-eat packets", "Tea bags or coffee sachets", "Biscuits and ready-made snacks", "Spices or pickles from home", "Home Made Snacks", "Penut Butter , Ketchup , maggie, suko nasto"]}, {"name": "6. Travel Gear", "items": ["Suitcase with a lock ( 23 Kg Allowed with 2 bags )", "Cabin bag or backpack ( 7 Kg Allowed only 1 bag )", "insulated water bottle ( 3 preffered )", "Umbrella", "Rain Coat"]}, {"name": "7. Money Exchange", "items": ["as per need ( link : https://maps.app.goo.gl/hT4uDq63HNXavaYz7 )"]}];
+const STORAGE_KEY = 'russia-travel-purchase-checklist-v1';
+let completed = {};
+try { completed = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}') || {}; } catch (_) { completed = {}; }
+const list = document.getElementById('list');
+function save(){ try { localStorage.setItem(STORAGE_KEY, JSON.stringify(completed)); } catch (_) {} }
+function render(){
+  list.innerHTML=''; let total=0, done=0;
+  categories.forEach((cat,ci)=>{
+    const section=document.createElement('section'); section.className='category';
+    const head=document.createElement('div'); head.className='cat-head';
+    const title=document.createElement('div'); title.className='cat-title'; title.textContent=cat.name;
+    const count=document.createElement('div'); count.className='cat-count'; count.dataset.category=ci;
+    head.append(title,count); section.append(head);
+    const items=document.createElement('div'); items.className='items';
+    cat.items.forEach((label,ii)=>{
+      total++; const key=ci+'-'+ii; const checked=!!completed[key]; if(checked)done++;
+      const row=document.createElement('label'); row.className='item'+(checked?' done':'');
+      const input=document.createElement('input'); input.type='checkbox'; input.checked=checked; input.setAttribute('aria-label',label);
+      const text=document.createElement('span');
+      if(ci===6 && label.includes('https://maps.app.goo.gl/')){
+        const url='https://maps.app.goo.gl/hT4uDq63HNXavaYz7';
+        const before=label.split(url)[0], after=label.split(url)[1]||'';
+        text.append(document.createTextNode(before)); const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener noreferrer';a.textContent=url;text.append(a,document.createTextNode(after));
+      } else text.textContent=label;
+      input.addEventListener('change',()=>{completed[key]=input.checked;save();row.classList.toggle('done',input.checked);updateCounts();});
+      row.append(input,text);items.append(row);
+    });
+    section.append(items);list.append(section);
+  });
+  updateCounts();
+}
+function updateCounts(){
+  let total=0,done=0;
+  categories.forEach((cat,ci)=>{let n=0,d=0;cat.items.forEach((_,ii)=>{n++;total++;if(completed[ci+'-'+ii]){d++;done++;}});const el=document.querySelector('[data-category="'+ci+'"]');if(el)el.textContent=d+' / '+n+' done';});
+  document.getElementById('totalCount').textContent=done+' of '+total+' completed';
+  document.getElementById('progress').style.width=(total?done/total*100:0)+'%';
+}
+document.getElementById('reset').addEventListener('click',()=>{if(confirm('Clear all checked items and reset your progress?')){completed={};save();render();}});
+render();
+</script></body></html>
